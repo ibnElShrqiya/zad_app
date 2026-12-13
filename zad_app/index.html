@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>زاد | ZAD — رفيقك اليومي للقرآن الكريم</title>
+  <meta name="description" content="افتح الرابط مباشرة داخل تطبيق زاد | ZAD للقرآن الكريم والأذكار وأكاديمية التحفيظ." />
+  <style>
+    :root {
+      --bg: #0c1023;
+      --surface: #151b38;
+      --border: rgba(167, 139, 250, 0.28);
+      --primary: #7c3aed;
+      --primary-bright: #a78bfa;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #1d194a 0%, var(--bg) 65%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      color: var(--primary-bright);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.7;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 12px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge" id="routeBadge">زاد | ZAD</div>
+    <h1 id="titleText">فتح داخل تطبيق زاد</h1>
+    <p id="descText">انقر على الزر بالأسفل لفتح المحتوى مباشرة داخل تطبيق زاد للقرآن الكريم والأذكار.</p>
+    <a id="openAppBtn" class="btn btn-primary" href="zadapp://open">فتح في تطبيق زاد</a>
+    <a id="downloadBtn" class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=org.wahy.quran.independent">تحميل تطبيق زاد للأندرويد</a>
+    <div class="note">إذا كان التطبيق مثبّتاً على جهازك فسيفتح تلقائياً خلال لحظات.</div>
+  </main>
+
+  <script>
+    (function () {
+      var path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+      var query = window.location.search || '';
+      var parts = path ? path.split('/') : [];
+      var section = parts[0] || '';
+
+      var badge = document.getElementById('routeBadge');
+      var title = document.getElementById('titleText');
+      var desc = document.getElementById('descText');
+      var openBtn = document.getElementById('openAppBtn');
+
+      var customUrl = path ? ('zadapp://' + path + query) : 'zadapp://home';
+      openBtn.setAttribute('href', customUrl);
+
+      if (section === 'ayah' && parts.length >= 3) {
+        badge.textContent = 'القرآن الكريم';
+        title.textContent = 'قراءة آية في المصحف';
+        desc.textContent = 'افتح هذه الآية الكريمة مباشرة في مصحف زاد مع التفسير ومعاني الكلمات والتلاوة.';
+      } else if (section === 'page' && parts.length >= 2) {
+        badge.textContent = 'المصحف الشريف';
+        title.textContent = 'صفحة ' + parts[1] + ' من المصحف';
+        desc.textContent = 'انتقل مباشرة إلى هذه الصفحة في مصحف زاد.';
+      } else if (section === 'post' && parts.length >= 2) {
+        badge.textContent = 'ملتقى الصحبة';
+        title.textContent = 'منشور في ملتقى الصحبة';
+        desc.textContent = 'شاهد المنشور والتعليقات مباشرة داخل ملتقى الصحبة في تطبيق زاد.';
+      } else if (section === 'family' && parts.length >= 2) {
+        badge.textContent = 'زاد العائلة';
+        title.textContent = 'دعوة للانضمام إلى أسرة في زاد';
+        desc.textContent = 'رمز الدعوة: ' + decodeURIComponent(parts[1]) + ' — افتح التطبيق للانضمام ومتابعة الأهداف الإيمانية المشتركة.';
+      } else if (section === 'room' && parts.length >= 2) {
+        badge.textContent = 'أكاديمية زاد';
+        title.textContent = 'حلقة تحفيظ مباشرة';
+        desc.textContent = 'انضم إلى حلقة التحفيظ والتسميع مباشرة داخل أكاديمية زاد.';
+      } else if (section === 'user' && parts.length >= 2) {
+        badge.textContent = 'الملف الشخصي';
+        title.textContent = '@' + decodeURIComponent(parts[1]);
+        desc.textContent = 'اعرض الملف الشخصي داخل تطبيق زاد.';
+      }
+
+      // محاولة فتح التطبيق تلقائياً عند زيارة الرابط من الهاتف
+      if (path) {
+        setTimeout(function () {
+          window.location.href = customUrl;
+        }, 180);
+      }
+    })();
+  </script>
+</body>
+</html>
