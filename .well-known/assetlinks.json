@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.wahy.quran.independent",
+      "sha256_cert_fingerprints": [
+        "B2:28:7E:EA:E6:15:BD:4B:C9:D8:EB:B3:90:4F:50:30:14:3C:E0:2A:CE:50:99:C9:A8:BC:03:12:82:DA:31:B5"
+      ]
+    }
+  }
+]
