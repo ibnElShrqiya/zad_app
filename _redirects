@@ -1,8 +1,2 @@
 /.well-known/* /.well-known/:splat 200
-/delete-account /delete-account.html 200
-/delete-account/ /delete-account.html 200
-/privacy /privacy.html 200
-/privacy/ /privacy.html 200
-/terms /terms.html 200
-/terms/ /terms.html 200
 /* /index.html 200
